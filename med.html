@@ -1,0 +1,641 @@
+<html>
+<head>
+<title>Health App</title>
+<style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background:#f4f5f9;
+    display:flex;
+    justify-content:center;
+}
+
+.container{
+    width:390px;
+    min-height:100vh;
+    background:#f4f5f9;
+    padding:20px;
+    position:relative;
+}
+
+/* Headings */
+h1{
+    font-size:28px;
+    font-weight:700;
+    color:#222;
+}
+
+.sub{
+    color:#777;
+    margin-bottom:20px;
+}
+
+/* Card */
+.card{
+    background:white;
+    padding:18px;
+    border-radius:20px;
+    margin-bottom:18px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* Button */
+.btn{
+    padding:12px 18px;
+    border-radius:30px;
+    border:none;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.btn-purple{
+    background:linear-gradient(45deg,#6C4DFF,#8E6BFF);
+    color:white;
+}
+
+.btn-green{
+    background:#16c784;
+    color:white;
+}
+
+.btn-red{
+    background:#ff2e63;
+    color:white;
+}
+
+.btn-outline{
+    background:#eee;
+    color:#333;
+}
+/* Pages */
+.page{
+    display:none;
+}
+.page.active{
+    display:block;
+}
+
+/* Bottom Nav */
+.nav{
+    position:fixed;
+    bottom:0;
+    width:390px;
+    background:white;
+    display:flex;
+    justify-content:space-around;
+    padding:12px 0;
+    box-shadow:0 -3px 10px rgba(0,0,0,0.08);
+}
+
+.nav a{
+    text-decoration:none;
+    color:#777;
+    font-size:12px;
+    text-align:center;
+}
+
+.nav a.active{
+    color:#6C4DFF;
+    font-weight:600;
+}
+.chart{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    height:150px;
+    margin-top:20px;
+}
+
+.bar{
+    width:30px;
+    background:linear-gradient(45deg,#6C4DFF,#8E6BFF);
+    border-radius:10px;
+    height:10px;
+    transition:0.3s;
+}
+
+.labels{
+    display:flex;
+    justify-content:space-between;
+    margin-top:10px;
+    font-size:12px;
+    color:#777;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<div id="daily" class="page active">
+<h1>Your Daily Vibes</h1>
+<p class="sub">Track your healthy routine</p>
+
+<div class="card">
+<h3>Water</h3>
+<p>Target: 8 glasses</p>
+<p>Completed: <span id="waterCount">0</span>/8</p>
+<button class="btn btn-purple" onclick="increase('water',8)">+</button>
+</div>
+
+<div class="card">
+<h3>Sleep</h3>
+<p>Target: 8 hours</p>
+<p>Completed: <span id="sleepCount">0</span>/8</p>
+<button class="btn btn-purple" onclick="increase('sleep',8)">+</button>
+</div>
+
+<div class="card">
+<h3>Move</h3>
+<p>Target: 30 mins</p>
+<p>Completed: <span id="moveCount">0</span>/30</p>
+<button class="btn btn-purple" onclick="increase('move',30)">+</button>
+</div>
+
+<div class="card">
+<h3>Meds</h3>
+<p>Target: 1 dose</p>
+<p>Completed: <span id="medsCount">0</span>/1</p>
+<button class="btn btn-purple" onclick="increase('meds',1)">+</button>
+</div>
+</div>
+
+<div id="services" class="page">
+<h1>Health Services</h1>
+<p class="sub">Everything you need</p>
+
+<div class="card">
+<h3>Pharmacy</h3>
+<button class="btn btn-purple" onclick="openPage('pharmacy')">Open</button>
+</div>
+
+<div class="card">
+<h3>Hospitals</h3>
+<button class="btn btn-purple" onclick="openPage('hospitals')">Open</button>
+</div>
+
+<div class="card">
+<h3>Blood Bank</h3>
+<button class="btn btn-purple" onclick="openPage('bloodbank')">Open</button>
+</div>
+
+<div class="card">
+<h3>RMP Doctors</h3>
+<button class="btn btn-purple" onclick="openPage('rmp')">Open</button>
+</div>
+</div>
+<div id="hospitals" class="page">
+<h1>Nearby Hospitals</h1>
+<p class="sub">Doctor availability</p>
+
+<div class="card">
+<h3>City Care Hospital</h3>
+<p><b>Doctor:</b> Dr. Ravi Kumar</p>
+<p><b>Speciality:</b> Cardiologist</p>
+<p><b>Available:</b> 9AM - 12PM</p>
+
+<button class="btn btn-purple" onclick="openPage('appointment')">
+Book Appointment
+</button>
+</div>
+
+<div class="card">
+<h3>LifeLine Hospital</h3>
+<p><b>Doctor:</b> Dr. Sneha Patel</p>
+<p><b>Speciality:</b> Pediatrician</p>
+<p><b>Available:</b> 2PM - 6PM</p>
+
+<button class="btn btn-purple" onclick="openPage('appointment')">
+Book Appointment
+</button>
+</div>
+
+</div>
+<div id="pharmacy" class="page">
+
+<h1>Nearby Pharmacy</h1>
+
+<div class="card">
+<h3>City Care Pharmacy</h3>
+<p>Open: 9AM - 9PM</p>
+<button class="btn btn-purple" onclick="openPage('medicines')">Order Now</button>
+</div>
+
+<div class="card">
+<h3>QuickMeds Pharmacy</h3>
+<p>Open: 24 Hours</p>
+<button class="btn btn-purple" onclick="openPage('medicines')">Order Now</button>
+</div>
+
+</div>
+<div id="bloodbank" class="page">
+
+<h1>Blood Banks</h1>
+<p class="sub">Check availability and request blood</p>
+
+<div class="card">
+<h3>Central Blood Bank</h3>
+<p><b>Available Blood Groups:</b> A+, B+, O+, AB+</p>
+<p><b>Units Available:</b> 25</p>
+<p style="color:green;"><b>Status:</b> High Stock</p>
+
+<button class="btn btn-red" onclick="openPage('bloodrequest')">
+Request Blood
+</button>
+</div>
+
+<div class="card">
+<h3>Red Cross Blood Center</h3>
+<p><b>Available Blood Groups:</b> O+, O-, B+</p>
+<p><b>Units Available:</b> 8</p>
+<p style="color:orange;"><b>Status:</b> Limited Stock</p>
+
+<button class="btn btn-red" onclick="openPage('bloodrequest')">
+Request Blood
+</button>
+<div class="card">
+<h3>Live Blood Availability</h3>
+
+<p>A+ : <span style="color:green;">15 Units</span></p>
+<p>B+ : <span style="color:green;">12 Units</span></p>
+<p>O+ : <span style="color:green;">20 Units</span></p>
+<p>AB+ : <span style="color:orange;">5 Units</span></p>
+<p>O- : <span style="color:red;">2 Units (Critical)</span></p>
+
+</div>
+</div>
+
+</div>
+<div id="rmp" class="page">
+<h1>RMP Doctors</h1>
+<p class="sub">Nearby Rural Medical Practitioners</p>
+
+<div class="card">
+<h3>Dr. Ravi Kumar</h3>
+<p>Speciality: General Medicine</p>
+<p>Availability: 9:00 AM - 1:00 PM</p>
+<button class="btn btn-green" onclick="openPage('rmpbooking')">
+Book Visit
+</button>
+</div>
+
+<div class="card">
+<h3>Dr. Suresh Reddy</h3>
+<p>Speciality: Family Medicine</p>
+<p>Availability: 4:00 PM - 8:00 PM</p>
+<button class="btn btn-green" onclick="openPage('rmpbooking')">
+Book Visit
+</button>
+</div>
+
+</div>
+
+<div id="emergency" class="page">
+
+<h1>Emergency Ambulance</h1>
+
+<div class="card">
+
+<p>Patient Name</p>
+<input type="text"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc">
+
+<p style="margin-top:10px;">Location</p>
+<textarea
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc"></textarea>
+
+<p style="margin-top:10px;">Emergency Contact</p>
+<input type="tel"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc">
+
+<br><br>
+
+<button class="btn btn-red" onclick="callAmbulance()">
+Request Ambulance
+</button>
+
+</div>
+
+</div>
+<div id="stats" class="page">
+<h1>Your Progress</h1>
+
+<p class="sub">Look how far you've come!</p>
+
+<div class="card">
+<h2>12 Days 🔥</h2>
+<p>Completion <span id="completionPercent">0%</span></p>
+</div>
+
+<div class="card">
+<h3>Weekly Water Progress</h3>
+
+<div class="chart">
+    <div class="bar" id="bar0"></div>
+    <div class="bar" id="bar1"></div>
+    <div class="bar" id="bar2"></div>
+    <div class="bar" id="bar3"></div>
+    <div class="bar" id="bar4"></div>
+    <div class="bar" id="bar5"></div>
+    <div class="bar" id="bar6"></div>
+</div>
+
+<div class="labels">
+    <span>Mon</span>
+    <span>Tue</span>
+    <span>Wed</span>
+    <span>Thu</span>
+    <span>Fri</span>
+    <span>Sat</span>
+    <span>Sun</span>
+</div>
+
+</div>
+</div>
+<div id="payment" class="page">
+<h1>Payment Details</h1>
+<p class="sub">Complete your transaction</p>
+
+<div class="card">
+<h3>Delivery Location</h3>
+<input type="text" id="locationInput" placeholder="Enter your address"
+style="width:100%;padding:10px;margin-top:10px;border-radius:10px;border:1px solid #ccc;">
+<button class="btn btn-outline" style="margin-top:10px;"
+onclick="saveLocation()">Save Location</button>
+</div>
+
+<div class="card">
+<h3>Bank Details</h3>
+<input type="text" id="accountNumber" placeholder="Account Number"
+style="width:100%;padding:10px;margin-top:10px;border-radius:10px;border:1px solid #ccc;">
+<input type="text" id="ifsc" placeholder="IFSC Code"
+style="width:100%;padding:10px;margin-top:10px;border-radius:10px;border:1px solid #ccc;">
+<button class="btn btn-outline" style="margin-top:10px;"
+onclick="saveBank()">Save Bank Details</button>
+</div>
+
+<div class="card">
+<h3>Select Payment Method</h3></br>
+<button class="btn btn-purple" onclick="selectPayment('UPI')">UPI</button>
+<button class="btn btn-green" onclick="selectPayment('Net Banking')">Net Banking</button></br></br>
+<button class="btn btn-red" onclick="selectPayment('Card')">Debit/Credit Card</button>
+<button class="btn btn-outline" onclick="selectPayment('COD')">Cash on Delivery</button></br></br>
+
+<p style="margin-top:15px;font-weight:600;">Selected: 
+<span id="paymentMethod">None</span></p>
+</div>
+
+</div>
+<div id="appointment" class="page">
+
+<h1>Book Appointment</h1>
+
+<div class="card">
+
+<p>Patient Name</p>
+<input type="text" placeholder="Enter patient name"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc">
+
+<p style="margin-top:10px;">Appointment Time</p>
+<input type="time"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc">
+
+<p style="margin-top:10px;">Address</p>
+<textarea placeholder="Enter address"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc"></textarea>
+
+<p style="margin-top:10px;">Health Details</p>
+<textarea placeholder="Describe problem"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc"></textarea>
+
+<p style="margin-top:10px;">Upload Health Report</p>
+<input type="file">
+
+<button class="btn btn-green" style="margin-top:15px"
+onclick="bookAppointment()">
+Confirm Appointment
+</button>
+
+</div>
+
+</div>
+<div id="medicines" class="page">
+
+<h1>Available Medicines</h1>
+
+<div class="card">
+<p>✔ Paracetamol</p>
+<p>✔ Amoxicillin</p>
+<p>✔ Cough Syrup</p>
+<p>✔ Vitamin C Tablets</p>
+</div>
+
+<div class="card">
+<h3>Scan Prescription</h3>
+<input type="file" accept="image/*" capture="camera">
+</div>
+
+<button class="btn btn-green" onclick="openPage('delivery')">
+Order Medicines
+</button>
+
+</div>
+<div id="delivery" class="page">
+
+<h1>Delivery Details</h1>
+
+<div class="card">
+
+<p>Delivery Address</p>
+<textarea placeholder="Enter delivery address"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc"></textarea>
+
+<p style="margin-top:10px;">Delivery Time</p>
+<input type="time"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc">
+
+<br><br>
+
+<button class="btn btn-green" onclick="confirmOrder()">
+Confirm Order
+</button>
+
+</div>
+
+</div>
+<div id="bloodrequest" class="page">
+
+<h1>Blood Request Form</h1>
+
+<div class="card">
+
+<p>Patient Name</p>
+<input type="text" placeholder="Enter patient name"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc">
+
+<p style="margin-top:10px;">Blood Group</p>
+<select style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc">
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select>
+
+<p style="margin-top:10px;">Units Required</p>
+<input type="number"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc">
+
+<p style="margin-top:10px;">Hospital Name</p>
+<input type="text" placeholder="Enter hospital name"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc">
+
+<p style="margin-top:10px;">Emergency Contact</p>
+<input type="tel"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc">
+
+<p style="margin-top:10px;">Required Time</p>
+<input type="time"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc">
+
+<br><br>
+
+<button class="btn btn-red" onclick="confirmBloodRequest()">
+Confirm Request
+</button>
+
+</div>
+
+</div>
+<div id="rmpbooking" class="page">
+
+<h1>Book Doctor Visit</h1>
+
+<div class="card">
+
+<p>Patient Name</p>
+<input type="text" placeholder="Enter patient name"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc">
+
+<p style="margin-top:10px;">Age</p>
+<input type="number"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc">
+
+<p style="margin-top:10px;">Gender</p>
+<select
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc">
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<p style="margin-top:10px;">Address</p>
+<textarea placeholder="Enter patient address"
+style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc"></textarea>
+
+<br><br>
+
+<button class="btn btn-green" onclick="confirmRMPVisit()">
+Confirm Appointment
+</button>
+
+</div>
+
+</div>
+</div>
+<div class="nav">
+<a onclick="openPage('daily')" id="nav-daily" class="active">Daily</a>
+<a onclick="openPage('services')" id="nav-services">Services</a>
+<a onclick="openPage('emergency')" id="nav-emergency">Help</a>
+<a onclick="openPage('stats')" id="nav-stats">Stats</a>
+<a onclick="openPage('payment')" id="nav-payment">Pay</a>
+</div>
+</div>
+<script>
+function openPage(pageId){
+
+    let pages = document.querySelectorAll('.page');
+    pages.forEach(function(page){
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    let navLinks = document.querySelectorAll('.nav a');
+    navLinks.forEach(function(link){
+        link.classList.remove('active');
+    });
+
+    let navItem = document.getElementById("nav-" + pageId);
+    if(navItem){
+        navItem.classList.add('active');
+    }
+}
+let counters = {
+    water: 0,
+    sleep: 0,
+    move: 0,
+    meds: 0
+};
+
+function increase(type, max){
+
+    if(counters[type] < max){
+        counters[type]++;
+        document.getElementById(type + "Count").innerText = counters[type];
+    weeklyData[new Date().getDay()-1]++;
+    updateChart();
+    }
+}
+let weeklyData = [0,0,0,0,0,0,0]; // Mon-Sun
+
+function updateChart(){
+    for(let i=0; i<7; i++){
+        document.getElementById("bar"+i).style.height =
+            (weeklyData[i] * 15) + "px";
+    }
+
+    let total = weeklyData.reduce((a,b)=>a+b,0);
+    let percent = Math.round((total / (7*8)) * 100);
+    document.getElementById("completionPercent").innerText = percent + "%";
+}
+function saveLocation(){
+    let location = document.getElementById("locationInput").value;
+    alert("Location Saved: " + location);
+}
+
+function saveBank(){
+    let acc = document.getElementById("accountNumber").value;
+    let ifsc = document.getElementById("ifsc").value;
+    alert("Bank Details Saved");
+}
+
+function selectPayment(method){
+    document.getElementById("paymentMethod").innerText = method;
+}
+function bookAppointment(){
+    alert("Appointment Booked Successfully");
+}
+function confirmOrder(){
+    alert("Medicine order confirmed! Delivery will arrive soon.");
+}
+function confirmBloodRequest(){
+alert("Blood request submitted successfully. The blood bank will contact you soon.");
+}
+
+function callAmbulance(){
+alert("Ambulance request sent. Help is on the way!");
+}
+function confirmRMPVisit(){
+alert("Doctor visit booked successfully!");
+}
+</script>
+</body>
+</html>
